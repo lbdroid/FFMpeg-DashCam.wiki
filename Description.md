@@ -29,7 +29,7 @@ So right now what this program does, is it starts up an instance of ffmpeg, and 
 
 **TO DO List:**
 
-(not in order of priority)
+(not in order of priority)  
 1) alarm/timer based sdcard cleanup. If free space is less than, say 1 GB, delete oldest files first until free space > 1 GB.  
 2) file management. List of all current video files, each selectable and clickable. If clicked, launch intent to play it back. If selected (including multi-select), buttons to DELETE or PROTECT (from automatic cleanup).  
 3) setup UI to list and select/configure all available cameras and audio devices.  
