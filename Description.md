@@ -30,11 +30,11 @@ So right now what this program does, is it starts up an instance of ffmpeg, and 
 **TO DO List:**
 
 (not in order of priority)  
-1) alarm/timer based sdcard cleanup. If free space is less than, say 1 GB, delete oldest files first until free space > 1 GB.  
-2) file management. List of all current video files, each selectable and clickable. If clicked, launch intent to play it back. If selected (including multi-select), buttons to DELETE or PROTECT (from automatic cleanup).  
+1) **DONE, untested** alarm/timer based sdcard cleanup. If free space is less than, say 1 GB, delete oldest files first until free space > 1 GB.  
+2) **PARTIAL, check box to protect** file management. List of all current video files, each selectable and clickable. If clicked, launch intent to play it back. If selected (including multi-select), buttons to DELETE or PROTECT (from automatic cleanup).  
 3) setup UI to list and select/configure all available cameras and audio devices.  
 4) Ffmpeg is capable of storing multiple video streams per mkv file, so if you have multiple cameras (say one front and one rear), it can record the streams from both. I suspect that this won't work correctly with my current timestamp hack.  
-5) fix the timestamp hack.  
+5) **DONE, semi-tested (laptop)** fix the timestamp hack.  
 6) store a GPS track. I haven't decided exactly how I'm going to do this yet, maybe a subtitle track?  
 7) reduced mjpeg framerate. This is an interesting one -- it doesn't seem possible to tell the camera to capture at, for example, 3fps... however, since mjpeg is just a sequence of jpeg images, we could achieve a lower framerate by simply deleting frames and adjusting the timestamps and frame durations accordingly. Dropping from 30 to 3 fps will make the video less smooth, but would reduce the storage requirements by 90%. Obviously, the user will have to be able to control this.
 
