@@ -8,7 +8,7 @@ This software is not redistributable. It may be obtained only through this repos
 
 **Status:**
 
-Alpha. This software is missing some features that are necessary in order to provide fully autonomous and easily managed experience. There may also be bugs.
+Beta. Most features are in place. May be bugs.
 
 **Description:**
 
@@ -32,8 +32,8 @@ So right now what this program does, is it starts up an instance of ffmpeg, and 
 (not in order of priority)  
 1) **DONE** alarm/timer based sdcard cleanup. If free space is less than, say 1 GB, delete oldest files first until free space > 1 GB.  
 2) **DONE** file management. List of all current video files, check box to protect from auto-cleanup, click to play, long click to delete.  
-3) setup UI to list and select/configure all available cameras and audio devices.  
-4) Ffmpeg is capable of storing multiple video streams per mkv file, so if you have multiple cameras (say one front and one rear), it can record the streams from both. I suspect that this won't work correctly with my current timestamp hack.  
+3) **DONE** setup UI to list and select/configure all available cameras and audio devices.  
+4) **DONE** Ffmpeg is capable of storing multiple video streams per mkv file, so if you have multiple cameras (say one front and one rear), it can record the streams from both. I suspect that this won't work correctly with my current timestamp hack.  
 5) **DONE** fix the timestamp hack.  
 6) **PARTIAL** store a GPS track. I haven't decided exactly how I'm going to do this yet, maybe a subtitle track? I'm not sure if I'm going to bother muxing it into the video files as subtitles. The GPS log is just a text file with a lot of NMEA strings in it, if you need a subset of it, you just cut and paste it. Since every file has a time listed, it is trivial to align it with the video later.  
 7) reduced mjpeg framerate. This is an interesting one -- it doesn't seem possible to tell the camera to capture at, for example, 3fps... however, since mjpeg is just a sequence of jpeg images, we could achieve a lower framerate by simply deleting frames and adjusting the timestamps and frame durations accordingly. Dropping from 30 to 3 fps will make the video less smooth, but would reduce the storage requirements by 90%. Obviously, the user will have to be able to control this.
