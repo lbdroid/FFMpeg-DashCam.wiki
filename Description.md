@@ -38,12 +38,6 @@ So right now what this program does, is it starts up an instance of ffmpeg, and 
 6) **PARTIAL** store a GPS track. I haven't decided exactly how I'm going to do this yet, maybe a subtitle track? I'm not sure if I'm going to bother muxing it into the video files as subtitles. The GPS log is just a text file with a lot of NMEA strings in it, if you need a subset of it, you just cut and paste it. Since every file has a time listed, it is trivial to align it with the video later.  
 7) reduced mjpeg framerate. This is an interesting one -- it doesn't seem possible to tell the camera to capture at, for example, 3fps... however, since mjpeg is just a sequence of jpeg images, we could achieve a lower framerate by simply deleting frames and adjusting the timestamps and frame durations accordingly. Dropping from 30 to 3 fps will make the video less smooth, but would reduce the storage requirements by 90%. Obviously, the user will have to be able to control this.
 
-**Possible flaws/failures/bugs:**
-
-<del>Previously was having trouble with the recording stopping at about 1.5 hours and the sdcard going into RO mode. Obviously, it was NOT a flaw in this software, since such a flaw could not cause RO mode. Replaced the card (a 16 GB Kingston SDHC) with a 64 GB Sandisk "Endurance" SDXC (they market these as security camera cards, for "10,000 hours" of full HD recording), and I got past the point where it previously failed.</del>
-
-Problem with recording stopping has been conclusively tied to bad sdcard. Nothing to see here.
-
 **OTHER:**
 
 Note that the device specifications indicate a maximum of a 32GB sdcard, because the SDHC specification indicates a maximum capacity of 32 GB. The SDXC specification indicates a mind boggling 2 TB capacity, but also specifies a proprietary filesystem called "exfat" https://en.wikipedia.org/wiki/ExFAT#Restrictive_licensing_and_software_patents
