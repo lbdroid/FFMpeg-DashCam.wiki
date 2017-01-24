@@ -1,4 +1,4 @@
-This software is currently alpha. It is missing several important features.
+This software is currently beta. It could be broken.
 
 **Licensing:**
 
