@@ -1,14 +1,11 @@
-This software is currently beta. It could be broken.
+**Version 1.0**
+Should be pretty solid now.
 
 **Licensing:**
 
 While dashcam itself is not open source software, it does make use of ffmpeg. In order to make this project work on the target hardware, it is necessary to modify ffmpeg. Since ffmpeg is licensed under GPL, those modifications must be provided in source code form, and thus they will be provided as patch file(s) in this repository.
 
 This software is not redistributable. It may be obtained only through this repository. While there are no access controls to prevent you from downloading the software, it is NOT free software, and permission to download the software must be granted prior to downloading it (honor system). To request permission to download this software, you should create a new ISSUE in the issue tracker associated with this repository. No "me too" requests. You want permission, you create your own issue.
-
-**Status:**
-
-Beta. Most features are in place. May be bugs.
 
 **Description:**
 
@@ -35,7 +32,7 @@ So right now what this program does, is it starts up an instance of ffmpeg, and 
 3) **DONE** setup UI to list and select/configure all available cameras and audio devices.  
 4) **DONE** Ffmpeg is capable of storing multiple video streams per mkv file, so if you have multiple cameras (say one front and one rear), it can record the streams from both. I suspect that this won't work correctly with my current timestamp hack.  
 5) **DONE** fix the timestamp hack.  
-6) **PARTIAL** store a GPS track. I haven't decided exactly how I'm going to do this yet, maybe a subtitle track? I'm not sure if I'm going to bother muxing it into the video files as subtitles. The GPS log is just a text file with a lot of NMEA strings in it, if you need a subset of it, you just cut and paste it. Since every file has a time listed, it is trivial to align it with the video later.  
+6) **DONE** store a GPS track. I'm storing the NMEA data stream into an sqlite3 database file. Each row also includes the system timestamp, which will make it trivial to correlate with the video files (since they are named based on the system timestamp).  
 7) reduced mjpeg framerate. This is an interesting one -- it doesn't seem possible to tell the camera to capture at, for example, 3fps... however, since mjpeg is just a sequence of jpeg images, we could achieve a lower framerate by simply deleting frames and adjusting the timestamps and frame durations accordingly. Dropping from 30 to 3 fps will make the video less smooth, but would reduce the storage requirements by 90%. Obviously, the user will have to be able to control this.
 
 **OTHER:**
