@@ -35,6 +35,15 @@ So right now what this program does, is it starts up an instance of ffmpeg, and 
 6) **DONE** store a GPS track. I'm storing the NMEA data stream into an sqlite3 database file. Each row also includes the system timestamp, which will make it trivial to correlate with the video files (since they are named based on the system timestamp).  
 7) reduced mjpeg framerate. This is an interesting one -- it doesn't seem possible to tell the camera to capture at, for example, 3fps... however, since mjpeg is just a sequence of jpeg images, we could achieve a lower framerate by simply deleting frames and adjusting the timestamps and frame durations accordingly. Dropping from 30 to 3 fps will make the video less smooth, but would reduce the storage requirements by 90%. Obviously, the user will have to be able to control this.
 
+**BUGS:**
+
+Seems to be some data contention when loading the LOGS tab, which happens in the background when you switch to the settings tab. This causes a massive time delay in the settings tab becoming active, and causes a crash if you switch directly to the logs tab.
+-- current workaround: switch tabs one at a time, wait for the settings tab to become responsive before switching to the logs tab. Be patient.
+
+**ISSUES:**
+
+Newer builds of joying firmware have the uvcvideo driver ruined, so this program stops working. Recommended joying build: NOVEMBER 2016. Some builds early in 2017 could also work, but I'm personally working off of the November build, so that is the best one to use.
+
 **OTHER:**
 
 Note that the device specifications indicate a maximum of a 32GB sdcard, because the SDHC specification indicates a maximum capacity of 32 GB. The SDXC specification indicates a mind boggling 2 TB capacity, but also specifies a proprietary filesystem called "exfat" https://en.wikipedia.org/wiki/ExFAT#Restrictive_licensing_and_software_patents
